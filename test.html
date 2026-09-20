@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Happy Birthday Akshita 🎂</title>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+        <link href="test1css.css" rel="stylesheet"></link>
+    </head>
+    <body>
+        <div id="nebula-glow"></div>
+        <canvas id="stars-canvas"></canvas>
+        <canvas id="shooting-canvas"></canvas>
+        <div id="balloons"></div>
+
+            <button id="wish-fab" onclick="openWishModal()">
+            <span class="wish-fab-icon">🌠</span> Make a Wish
+
+        </button>
+
+        <!-- Wish Modal--> 
+        <div id="wish-modal">
+            <div class="wish-box">
+                <button id="wish-close" onclick="closeWishModal()">✕</button>
+                <span class="wish-star-icon">🌠</span>
+                <h3>Make a Wish!</h3>
+                <p class="wish-sub">Make a Wish, Akshita ✨</p>
+                <textarea id="wishText" placeholder="I wish for..."></textarea>
+                <div class="wish-actions">
+                    <button class="btn-primary" id="sendWishBtn" onclick="sendWish()">💫 Send My Wish to stars</button>
+                    <button class="btn-ghost" onclick="closeWishModal()">Cancel</button>
+                </div>
+                <div id="wish-status"></div>
+            </div>
+        </div>
+
+        <!-- Lightbox -->
+        <div id="lightbox">
+            <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+            <img id="lightbox-img" src="" alt="">
+            <div id="lightbox-caption"></div>
+            </div>
+        <!-- Hero -->
+        <div id="hero">
+            <p class="hero-sparkle">✨ Happy Birthday ✨</p>
+            <h1 class="hero-name">Akshita</h1>
+            <p class="hero-sub">Today the world is brighter because you're in it</p>
+            <br>
+            <span class="cake-emoji" id="mainCake" title="Click me!">🎂</span>
+            <br><br>
+            <p style="color:#FFB3CC;font-size:1rem;letter-spacing:.1em;">September 21 — Your Special Day 🌸 </p>
+            <br>
+            <button class="btn-primary" onclick="launchConfetti()">🎊 Celebrate!</button>
+            <p style="color:#FFB3CC;font-size:.85rem;margin-top:1.6rem;opacity:.85;">✨ Tap the "Make a Wish" in the corner anytime ✨</p>
+
+        </div>
+        <!-- Birthday Countdown -->
+        <!-- <section id="countdown-sec">
+            <div class="sec-title">Counting Down to Your Day ⏳</div>
+            <p style="color:#FFB3CC;margin-bottom:1.5rem;">Days until September 21 — your most special Day!</p>
+            <div class="bday-countdown" id="bdayCountdown">
+                <div class="bday-unit">
+                    <span class="bday-num" id="bd-d">--</span>
+                    <span class="bday-label">Days</span>
+                </div>
+                <div class="bday-unit">
+                    <span class="bday-num" id="bd-h">--</span>
+                    <span class="bday-label">Hours</span>
+                </div>
+                <div class="bday-unit">
+                    <span class="bday-num" id="bd-m">--</span>
+                    <span class="bday-label">Minutes</span>
+                </div>
+                <div class="bday-unit">
+                    <span class="bday-num" id="bd-s">--</span>
+                    <span class="bday-label">seconds</span>
+                </div>
+
+
+            </div>
+            <p style="color:var(--gold);margin: top 1rem;font-family: 'Dancing Script',cursive;font-size:1.4rem;" id="bday-msg"></p>
+        </section> -->
+
+        <!-- Dedication -->
+        <section style="text-align:center;">
+            <div class="sec-title">To Wonderful Akshita💖</div>
+            <p style="max-width:680px;margin:0 auto; color:#FFD6E8;line-height:1.9;font-size:1.05rem;">
+                On your Special day, I want you to know how much you mean to me, Akshita. Your Laughter, your kindness, your spark — they make every day a little more magical. From every adventure we've shared to every quiet moment, you've made my life richer. Here's to you and everything amazing you are! 🌟 
+            </p>
+            <br>
+            <p style="color:var(--gold);font-family:'Dancing Script',cursive;font-size:1.6rem;">— Krishna💛</p>
+            <p style="color:#FFB3CC;font-size:.85rem;margin-top:.6rem;" id="ageLine"></p>
+
+        </section>
+        <script>
+            // (function(){
+            //     const now=new Date();
+            //     let bday=new Date(now.getFullYear(),8,21);
+            //     const turning=(now>=bday? now.getFullYear()+1 : now.getFullYear())-2006;
+            //     const el=document.getElementById('ageLine');
+            //     if(el) el.textContent='Turning'+turning+'this year, and shining brighter than ever ✨';
+            // })();
+        </script>
+
+        <!-- Solo photos of Akshita -->
+        <section class="gallery-section">
+            <div class="sec-title">Just You ✨</div>
+            <p style="text-align:center;color:#FFB3CC;margin-bottom:2rem">You are absolutely stunning, Akshita — every photo proves it. Tap a card to flip it 🌸</p>
+            <div class="flip-grid" id="soloFlipGrid">
+                <div class="flip-card" data-cap="Lost in garden,looking like a dream 🌺">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <img src="a3.jpeg">
+                            <span class="flip-hint">TAP TO FLIP</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <div>
+                                <span class="flip-star">🌸</span>
+                                <p>Lost in garden, looking like a dream 🌺</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" data-cap="A night to remember — you glowed brighter than the Lights ✨">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <img src="a2.jpeg">
+                            <span class="flip-hint">TAP TO FLIP</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <div>
+                                <span class="flip-star">🌟</span>
+                                <p>A night to remember — you glowed brighter than the Lights ✨</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" data-cap="By the Waterfall — as breathtaking as the view itself 💧">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <img src="a4.jpeg">
+                            <span class="flip-hint">TAP TO FLIP</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <div>
+                                <span class="flip-star">💧</span>
+                                <p>By the Waterfall — as breathtaking as the view itself 💧</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-card" data-cap="Let's Party — and you were the best part of it! 🎉">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <img src="a1.jpeg">
+                            <span class="flip-hint">TAP TO FLIP</span>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <div>
+                                <span class="flip-star">🎉</span>
+                                <p>Let's Party — and you were the best part of it! 🎉</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Us together -->
+        <section class="gallery-section">
+            <div class="sec-title">Us Together 💝</div>
+            <p style="text-align:center;color:#FFB3CC;margin-bottom:2rem;">Every photo of you is my favourite memory, Akshita 🤍 — spin through them below</p>
+            <div class="carousel-3d-wrap">
+                <div class="carousel-3d-stage" id="carouselStage"></div>
+            </div>
+            <div class="carousel-nav">
+                <button onclick="carouselMove(-1)" aria-label="Previous">‹</button>
+                <button onclick="carouselMove(1)" aria-label="Next">›</button>
+            </div>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </section>
+
+        <!-- our story timeline -->
+        <section>
+            <div class="sec-title" >Our Story 📖</div>
+            <div class="timeline">
+                <div class="tl-item">
+                    <div class="tl-date">The Beginning</div>
+                    <div class="tl-text">
+                        We crossed paths and something clicked — a friendship that would become one of the most meaningful things in my life. You walked in and everything felt a little more colorful.🎨
+                    </div>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-date">Food Adventures</div>
+                    <div class="tl-text">
+                        From McDonald's to random food spots — every meal tasted better with your company. You make even an ordinary Tuesday feel like a celebration. 🍔
+                    </div>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-date">Golden Temple,Amritsar</div>
+                    <div class="tl-text">
+                        One of the most beautiful trips — standing by the Sarovar, the golden dome glowing, and you right there beside me. Some memories write themselves. 🙏
+                    </div>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-date">Festivals and  Celebrations</div>
+                    <div class="tl-text">
+                        You have this magical way of turning every festival into something extra special. Your energy,you smile,your presence — they make every ocassion unforgettable.🎊
+                    </div>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-date">Art Exhibition and Goofy selfies</div>
+                    <div class="tl-text">
+                        From mosaic potraits to mandala mirror selfies — together we find art in the mostt expected places. And somehow you always look incredible in every shot.🎨
+                    </div>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-date">Waterfall Moments</div>
+                    <div class="tl-text">
+                        Perched on a rock by the Waterfall, eyes closed, at peace — that photo captures exactly what you are: someone who finds beauty and serenity wherever you go. 💧</div>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-date">Today and Always💖</div>
+                    <div class="tl-text">
+                        On your Birthday, I celebrate not just the day you were born, but every single day since we became friends. Here's to every adventure still ahead. Happy Birthday, Akshita! 🎂
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Greeting Cards -->
+        <section>
+            <div class="sec-title">Birthday Wishes 💌</div>
+            <div class="cards-grid">
+                <div class="card">
+                    <span class="card-icon">🌺</span>
+                    <h3>Blooming Joy</h3>
+                    <p>May your Birthday bloom like the most beautiful flower,filling your life with colour and fragrnace all year long.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">⭐</span>
+                    <h3>Shining Star</h3>
+                    <p>You are a kind of person who lights up every room. The world is so much better with your brilliance in it.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🍰</span>
+                    <h3>Sweet Moments</h3>
+                    <p>May this year be as sweet as cake, as bubbly as champagne, and as warm as the love surrounding you today.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🦋</span>
+                    <h3>New Adventures</h3>
+                    <p>A new year, a new chapter. May you spread your wings and soar into most beautiful adventures yet to come.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">💎</span>
+                    <h3>Priceless You</h3>
+                    <p>No gift could ever match your worth. You are irreplaceable, treasured, and deeply loved. Happy Birthday!</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🌙</span>
+                    <h3>Dreams come True</h3>
+                    <p>May every wish you blow out with those candles find its way back to you, fulfilled and multiplied.</p>
+                </div>
+            </div>
+        </section>
+        <!-- Feelings Wall -->
+        <section>
+            <div class="sec-title">How you Make Me Feel 💫</div>
+            <div class="feelings-wall">
+                <div class="feeling-pill" onclick="showFeeling(this,'happy')">😄 Happy</div>
+                <div class="feeling-pill" onclick="showFeeling(this,'grateful')">🙏 Grateful</div>
+                <div class="feeling-pill" onclick="showFeeling(this,'inspired')">🌟 Inspired</div>
+                <div class="feeling-pill" onclick="showFeeling(this,'lucky')"> 🍀 Lucky</div>
+                <div class="feeling-pill" onclick="showFeeling(this,'loved')">❤️ Loved</div>
+                <div class="feeling-pill" onclick="showFeeling(this,'proud')">🏆 Proud</div>
+                <div class="feeling-pill" onclick="showFeeling(this,'joyful')">🎉 Joyful</div>
+                <div class="feeling-pill" onclick="showFeeling(this,'blessed')">✨ Blessed</div>
+            </div>
+            <div id="feelings-message">← Tap a feeling to see what Akshita means to Krishna!</div>
+        </section>
+
+        <!-- Candle Blowing -->
+        <section id="candle-sec">
+            <div class="sec-title">Blow the Candles 🕯️</div>
+            <span class="cake-visual">🎂</span>
+            <div class="candles-row" id="candlesRow"></div>
+            <p style="color:#FFB3CC;margin-top:.8rem;font-size:.9rem;">Click each Candle to blow it out!</p>
+            <div id="candle-msg"></div>
+            <br>
+            <button class="btn-primary" onclick="resetCandles()">🕯️ Relight</button>
+        </section>
+
+        <!-- Games -->
+        <!-- <section>
+            <div class="sec-title">Birthday Games 🎮</div>
+            <div class="games-grid">
+                <div class="game-box">
+                    <h3>🎈 Pop the Balloons!</h3>
+                    <p style="color:#FFB3CC;font-size:.9rem;margin-bottom:.8rem;">Each balloon is a wish for Akshita — pop them all!</p>
+                    <div id="balloon-pop-arena"></div>
+                    <div id="pop-score">Score:0 | Wishes granted: 0</div>
+                    <br>
+                    <button class="btn-primary" onclick="startBalloonPop()">▶ Start / Reset</button>
+                </div>
+                <div class="game-box">
+                    <h3>🧠 Memoey Match</h3>
+                    <p style="color:#FFB3CC;font-size:.9rem;margin-bottom:.8rem">Match the birthday pairs — a gift for every match!</p>
+                    <div id="memory-board"></div>
+                    <div id="mem-status">Press Start to Play!</div>
+                    <br>
+                    <button class="btn-primary" onclick="initMemory()">▶ Start / Shuffle</button>
+                </div>
+                <div class="game-box">
+                    <h3>🎡 Birthday Wish Spinner</h3>
+                    <p style="color:#FFB3CC;font-size:.9rem;margin-bottom:.8rem;">Spin to reveal a special birthday wish for you!</p>
+                    <div id="wish-spinner-wrap">
+                        <button class="btn-primary" onclick="spinWish()" id="spinBtn">🌀 Spin!</button>
+                        <div id="wish-result">Your wish is waiting...</div>
+                    </div>
+                </div>
+            </div>
+
+        </section> -->
+
+        <!-- Today Countdown -->
+        <section id="countdown-sec" style="text-align:center;">
+            <div class="sec-title">Cherish Today ⏳</div>
+            <p style="color:#FFB3CC;margin-bottom:1.5rem;">Time flies —savour every moment of your special day!</p>
+            <div class="countdown-grid">
+                <div class="cd-unit">
+                    <span class="cd-num" id="cd-h">00</span>
+                    <span class="cd-label">Hours Left</span> 
+                </div>
+                <div class="cd-unit">
+                    <span class="cd-num" id="cd-m">00</span>
+                    <span class="cd-label">Minutes Left</span> 
+                </div>
+                <div class="cd-unit">
+                    <span class="cd-num" id="cd-s">00</span>
+                    <span class="cd-label">Seconds Left</span> 
+                </div>
+
+            </div>
+        </section>
+        <!-- Mega Confetti -->
+        <section style="text-align:center;">
+            <div class="sec-title">One More Celebration 🎊</div>
+            <p style="color:#FFD6E8;margin-bottom:1.5rem;">Because you deserve all the confetti in the world, Akshita!</p>
+            <button class="btn-primary" onclick="megaConfetti()">🎆 MEGA CONFETTI!</button>
+        </section>
+        <!-- FInal message -->
+        <section style="text-align:center;padding-bottom:2rem;">
+            <div class="sec-title">With all my heart 💖</div>
+            <p style="font-family: 'Dancing Script',cursive;font-size:clamp(1.4rem,4vw,2.2rem);color:#FFD6E8;line-height:1.7;max-width:700px;margin:0 auto;">"May your day be as special as the smile you bring to everyone around you. Here's to you, Akshita — the most wonderful person anyone could wish for. Wishing you a birthday filled with endless love, laughter, and magic."</p>
+            <br>
+            <p style="color:var(--gold);font-size:1.3rem;margin-top:1rem;font-family:'Dancing Script',cursive;">— Krishna, with all the my heart 💛</p>
+        </section>
+        <footer>
+            Made with <span>♥</span> by <span>Krishna</span> especially for <span>Akshita</span> &nbsp;|&nbsp; Happy Birthday! 🎂✨
+        </footer>
+        <script src="testjs.js"></script>
+    </body>
+</html>
+
+
+
