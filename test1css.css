@@ -1,4 +1,4 @@
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
     --rose:#E8436A; --gold:#F5C842; --blush:#FFE0EB; --cream:#FFF8F0;
     --violet:#7B3FA0; --deep:#1A0A2E; --white:#FFFFFF; --soft:#F9D4E2;
@@ -11,7 +11,7 @@
   /* THEMED CUSTOM CURSOR — sparkle cursor only */
   @media (pointer:fine) {
     * { cursor: none !important; }
-    #cursor-dot { position: fixed; top:0; left:0; pointer-events:none; z-index:9999; will-change: transform; }
+    #cursor-dot { position: fixed; top:0; left:0; pointer-events:none; z-index:10001; will-change: transform; }
     #cursor-dot {
       width:24px; height:24px;
       background: linear-gradient(135deg, var(--white) 0%, var(--gold) 55%, var(--rose) 100%);
